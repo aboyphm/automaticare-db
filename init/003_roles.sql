@@ -1,0 +1,13 @@
+-- Application DB role: read + write (no delete, no DDL)
+CREATE ROLE otosec_app WITH LOGIN PASSWORD 'otosec_app_secret';
+
+GRANT CONNECT ON DATABASE otosec TO otosec_app;
+GRANT USAGE ON SCHEMA public TO otosec_app;
+
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA public TO otosec_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+    GRANT SELECT, INSERT, UPDATE ON TABLES TO otosec_app;
+
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO otosec_app;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+    GRANT USAGE, SELECT ON SEQUENCES TO otosec_app;
